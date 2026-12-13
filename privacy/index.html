@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Papka — privacy policy</title>
+<style>
+  body { font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; color: #0f172a; }
+  h1 { font-size: 28px; } h2 { font-size: 21px; margin-top: 36px; } h3 { font-size: 17px; }
+  table { border-collapse: collapse; width: 100%; } td, th { border: 1px solid #e2e8f0; padding: 6px 10px; text-align: left; vertical-align: top; }
+  .muted { color: #64748b; font-size: 14px; }
+</style>
+</head>
+<body>
+<p class="muted"><a href="ru.html">Русская версия</a></p>
+<h1>Papka privacy policy</h1>
+<p class="muted">Applies to the Chrome extensions <b>Papka Chats</b>, <b>Papka Bookmarks</b>, <b>Papka New Tab</b> and <b>Papka Tab History</b>, to the <b>Papka HTML</b> web app (the navigator in your browser), to the Papka community page and to the Papka website. Last updated: 13 December 2026. Developer: Artur Ishkildin.</p>
+
+<p>In short: the Papka extensions and Papka HTML work inside your browser. The developer does not run servers for them, receives none of your data, uses no analytics and shows no ads. What the extensions save stays on your computer. The one exception is your choice: Papka Tab History can copy your saved sets to your own private GitHub repository. The community page collects no data, and a set in a link is not sent to the server.</p>
+
+<h2>Papka Chats (saving AI chats, prompt library)</h2>
+<p>Papka Chats handles your conversations with AI and the content of AI sites' pages. In the Chrome Web Store data disclosure these are the categories "Personal communications" and "Website content". This data is processed only in your browser and written to files on your computer.</p>
+<h3>What it reads, and when</h3>
+<ul>
+  <li>The chat on the page of an AI site that you open, only when you ask: the "Save" and "Preview" buttons, a batch of chats, or the keyboard shortcut. Preview reads the chat the same way saving does and writes nothing to disk.</li>
+  <li>The title of the open chat, to show it in the panel together with the future file name. The chat itself is not read until you ask.</li>
+  <li>To read a whole chat, Papka Chats uses the same requests that the site's own page makes, in your own signed-in session, from your browser. On some sites it reads the page itself and scrolls it.</li>
+  <li>The text in the chat field of the page, only when you press "Take from the chat field". It writes a prompt into that field only when you press "Insert".</li>
+  <li>Papka Chats gets access to a site only after you allow it in the browser's own prompt, one site at a time.</li>
+</ul>
+<h3>What it keeps, and where</h3>
+<table>
+  <tr><th>Data</th><th>Where</th></tr>
+  <tr><td>Saved chats, Gemini Notebook (formerly NotebookLM) notebooks, reports about chats that were not saved, exported prompts, the download check file ("Papka/Reports/Download check.txt"); if you turn on "Keep a copy of prompts for the Papka app on Mac" (off by default), also a copy of the prompt library, "Papka/Prompts/papka-prompts.json"</td><td>Files in your Downloads folder</td></tr>
+  <tr><td>Your prompts and the prompts collected from your saved chats (your own messages of 30 characters or more)</td><td>The extension's storage in your browser</td></tr>
+  <tr><td>Settings, including the panel language (it is also used for words in the files); which chats of each site are already saved (their identifiers, not their text) and how many there are; the result of the last batch; a note of whether Chrome asked where to save a file</td><td>The extension's storage in your browser</td></tr>
+  <tr><td>The counter for the Overview tab: only the day, the site and the number of saved chats (for example, "12 December 2026, Claude, 3"), with no titles or text of chats. Entries older than 400 days are deleted</td><td>The extension's storage in your browser</td></tr>
+  <tr><td>Panel view settings: theme, colour, density, text size, language</td><td>The panel page's storage in your browser (localStorage)</td></tr>
+</table>
+<p>Reports list only titles, links and reasons, never the text of chats.</p>
+<h3>What it does while a batch runs</h3>
+<ul>
+  <li>Keeps the screen on and the computer awake while a batch runs (the "power" permission). Everything goes back to normal when the batch ends.</li>
+  <li>Hides Chrome's download bubble while a batch runs (the "downloads.ui" permission), so it does not pop up after every file. The bubble comes back when the batch ends. You can turn this off in the Papka Chats settings.</li>
+</ul>
+<h3>Network</h3>
+<p>Papka Chats sends no data to the developer or to anyone else. It talks only to the AI site you have open, and for Gemini Notebook it downloads the files of your notebook from Google addresses. The panel's font is packed inside the extension and is not loaded from the internet.</p>
+<p>You can rename the "Papka" folder in the settings. Papka Chats removes the download check file and the prompt copy from Chrome's list of downloads; the files themselves stay on your disk.</p>
+
+<h2>Papka Bookmarks (sorting bookmarks)</h2>
+<h3>What it reads</h3>
+<ul>
+  <li>Your browser bookmarks, to show and carry out a sorting plan, find exact duplicates and make backups.</li>
+  <li>Your browsing history, only if you allow it (an optional permission): it tells which bookmarks you still open, for sorting by use. From the history the extension keeps one thing: the time you last opened each of your bookmarks, for up to 400 days, because Chrome keeps history for about 90. Visits to other pages are not kept. If you take the permission back, this memory is erased.</li>
+  <li>Chrome's list of downloads (the "downloads" permission): only to find the extension's own files from earlier versions of Papka Bookmarks by their old names and offer to sort them into the Backups and Exports folders. The search is by those names, so the extension does not receive or keep any other entries of the list. The "Show in folder" button shows a found file in Finder or File Explorer; the "Put into Papka folders" button opens Papka HTML.</li>
+</ul>
+<h3>What it keeps</h3>
+<p>Settings, backups of your bookmarks, the log of changes and the time of the last visit to each bookmark (if history is allowed), in the extension's storage in your browser. The backup made before each sort is also saved as a file in "Downloads/Papka/Bookmarks/Backups", and the exports you ask for (HTML, CSV, JSON) go to "Downloads/Papka/Bookmarks/Exports"; the Papka folder can be renamed. For this the extension has the downloads permission from installation. The files stay on your computer.</p>
+<h3>Copy for Papka and Papka HTML (off by default)</h3>
+<p>If you turn on "Copy for Papka and Papka HTML" in the settings, the extension asks for the optional download bubble permission (downloads.ui) and writes the file "Downloads/Papka/Bookmarks/papka-bookmarks.json" (the Papka folder can be renamed). The file holds the address, title, folder and date added of each bookmark, the time you last visited it (if history is allowed) and the result of its last link check. The file is rewritten 5 seconds after your bookmarks change; visit times are updated every 30 minutes. The file's line is erased from Chrome's list of downloads, and the download bubble is hidden while the file is written. The file stays on your computer and the extension sends it nowhere; it is read by Papka, Papka HTML and by you. If you turn the setting off, the file stays: delete it yourself. Without the download bubble permission the copy is still written, but the downloads window may pop up on each write. To write a large list of bookmarks, the extension opens an invisible helper page (the "offscreen" permission): it shows nothing and closes right after the file is written.</p>
+<h3>Link check (when you press it, or weekly if you turn it on)</h3>
+<p>To find out whether a bookmark still opens, the extension requests its address the way the browser does when you follow a link, but without your cookies, without the address of the referring page and without loading the page. Sites see a request from your IP address. Addresses in your local network and links that look one-time (sign out, unsubscribe, confirm) are never opened. The results (address, the site's response, date) are kept in the extension's storage in your browser and are sent nowhere. For the check the extension asks for an optional permission to access sites; you can take it back at <code>chrome://extensions</code>.</p>
+<h3>AI suggestions (off by default)</h3>
+<p>If you turn on AI suggestions and choose a service, the title, the address and the folder name of each bookmark being sorted are sent to that service, and only to it. Bookmarks the extension recognises as personal are not sent. Before the first request to a service the extension asks for your permission to contact it. You can choose:</p>
+<ul>
+  <li>the AI built into Chrome: works on your computer, nothing leaves it;</li>
+  <li>a model on your computer (Ollama, LM Studio): requests go to your own computer;</li>
+  <li>an online service with your own key (for example Yandex AI Studio, OpenAI-compatible services, Anthropic, Google Gemini): requests go to that service under its own terms and privacy policy. Your key is kept in the extension's storage in your browser and is sent only to the service it belongs to.</li>
+</ul>
+
+<h2>Papka New Tab (sets of links on the new tab page)</h2>
+<h3>What it reads</h3>
+<ul>
+  <li>Your browser bookmarks, only when you press "Bookmarks of this browser". The extension copies them into its own sets of links and does not change the bookmarks themselves.</li>
+  <li>A file you choose to import: a bookmarks HTML file (Safari, Firefox, Edge, Yandex Browser), the Bookmarks file from the profile folder of a Chromium browser (Chrome, Edge, Yandex Browser, Opera), a JSON copy of the Papka New Tab page or a JSON file of saved tabs from Papka Tab History. The file is read only on your computer and sent nowhere.</li>
+  <li>Chrome's list of most visited sites, only if you turn on "Show most visited sites" (an optional permission). The list is shown on the page and kept nowhere.</li>
+  <li>The addresses and titles of the tabs in the current window, and the names and colours of tab groups, only when you press "Save tabs". This needs the optional tabs and tab groups permissions: Chrome asks for them after you press this button and read a short explanation; without your consent the feature does not work. Only the tabs you select are saved; browser pages, files and extension pages are skipped. The extension does not read page content or cookies. In the Chrome Web Store form this is the Web history category.</li>
+  <li>Site icons from Chrome's own memory. The extension does not contact sites to get them.</li>
+</ul>
+<h3>What it keeps</h3>
+<p>Your sets of links, including saved tabs, and settings (page view, theme and others), in the extension's storage and the page's storage in your browser, on your computer. When you ask, the extension saves your bookmarks as HTML and a copy of the page as JSON to your Downloads folder. A "does not open" mark on a catalogue link is also kept only on your computer.</p>
+<h3>Sharing a set</h3>
+<p>The "Share" button on a set or folder creates a link on your computer; the extension sends it nowhere. The addresses, titles and folders are packed into the part of the link after the # sign. That part is not sent to the server when the link is opened: the Papka community page reads it only in the recipient's browser. Before the link is made, the window removes advertising tags (utm and similar) from the addresses. Addresses that could open an account or a document are shown as a separate list and go into the link only if you tick them. Anyone who gets the link sees all the addresses and titles in it; you decide whom to send it to. The QR code is drawn on the page, without the network.</p>
+<h3>Search and network</h3>
+<p>A web search typed in the search box goes to the search engine chosen in your browser settings, as it would from the address bar. The extension makes no other network requests: it sends nothing to the developer or to anyone else. A link from a set opens the site the same way a bookmark does. "Open all as tabs" opens the links of a set in new tabs and can put them into tab groups named and coloured after the folder.</p>
+
+<h2>Papka Tab History (saving tabs and page snapshots)</h2>
+<h3>What the extension reads and when</h3>
+<ul>
+  <li>Addresses, titles, tab groups (name and colour) and the order of tabs in open windows. Read when you press Save, on autosave (every 10 minutes by default, can be turned off), when a window with two or more tabs closes, and when the browser starts. To notice a closed window, the extension keeps the last list of open tabs.</li>
+  <li>The text of a page (a Markdown snapshot), only for sites you gave access to. Chrome asks for permission on the first snapshot. If the tab is already closed, the extension opens the page in a minimized window, takes the snapshot and closes the window.</li>
+  <li>A full copy of a page (an MHTML file with styles and pictures), only for tabs you mark, or when you choose this mode in settings.</li>
+  <li>Sign-in cookies (from version 1.1; version 1.0 has no such feature), only when you press "Save sign-in to sites" and only for the sites you choose. The cookies are encrypted with your password (PBKDF2-SHA256, 600,000 iterations, 256-bit AES-GCM). The password is not stored anywhere: without it the sign-in cannot be restored. Google sign-in is not saved: Chrome binds it to the device.</li>
+</ul>
+<h3>Permissions</h3>
+<ul>
+  <li>Required: tabs and tabGroups (addresses, titles and groups of tabs), sidePanel (the side panel), storage and unlimitedStorage (sets and snapshots), alarms (autosave), downloads and downloads.ui (files in the Downloads folder), favicon (site icons from the browser's memory, no network requests), offscreen (a helper page that writes full copies to Downloads).</li>
+  <li>Optional, asked at the first action that needs them: access to the chosen sites together with scripting (text), pageCapture (full copy) or cookies (sign-in, from version 1.1).</li>
+  <li>The copy on GitHub needs no extra permission: the extension contacts api.github.com only after you connect a repository.</li>
+</ul>
+<h3>Where the data is kept</h3>
+<p>Everything stays in the Chrome profile on this computer: sets, history and settings in chrome.storage.local; snapshots and encrypted cookies in IndexedDB; the look and language of the interface in the localStorage of the extension pages. There is no sync through the Chrome account. If you connect your own GitHub repository, a copy of the saved sets is kept there too (see "Copy on GitHub").</p>
+<p>In Downloads/Papka/Tabs (Вкладки in Russian Chrome) the extension writes a copy of the sets, papka-tabs.json, and snapshot files (.md and .mhtml) when these settings are on (they are on by default). Papka New Tab can load the copy of the sets; Papka HTML shows these files as ordinary files of the folder. Cookies never go into the copy or into exported files.</p>
+<h3>Copy on GitHub (your choice)</h3>
+<ul>
+  <li>Turned on only by you: in the settings you create a private repository and an access key (fine-grained token) on GitHub and paste the key into the extension. A public repository is refused.</li>
+  <li>What goes there: the saved sets and their tab groups (addresses, titles, group names and colours, set names, stars and notes, times saved) and marks of deleted sets, in the file papka-tabs.json; optionally the same list of links in papka-tabs.md. Never: the history and autosaves, page snapshots and the paths of their files, cookies or anything about a saved sign-in.</li>
+  <li>When: 15 seconds after the sets change, every 15 minutes, when the browser starts and on "Copy now". Before every upload the extension reads the file from the repository to get the sets of another computer.</li>
+  <li>The key is kept in the Chrome profile on this computer (chrome.storage.local) and sent only to api.github.com. You set its lifetime on GitHub (one year by default).</li>
+  <li>The repository is yours. GitHub keeps its files under its own privacy statement (GitHub Privacy Statement); the developer of Papka has no access to them.</li>
+</ul>
+<h3>What goes to the network</h3>
+<p>Nothing is sent to the developer. No analytics, no ads. The sites themselves are contacted when you open a set or when the extension opens a page for a snapshot, as in an ordinary visit. If you connected GitHub, the copy of the sets goes to your repository through api.github.com (see above).</p>
+<h3>How to delete the data</h3>
+<ul>
+  <li>A set: the set's menu → "Delete the set". Its snapshots and saved sign-in are deleted with it.</li>
+  <li>Only the sign-in: the set's menu → "Delete the saved sign-in".</li>
+  <li>History: Settings → "Clear the history". Autosaves are kept for at most 30 days and at most 50 entries (changeable in settings).</li>
+  <li>The copy on GitHub: Settings → "Copy on GitHub" → "Disconnect" — the extension forgets the key and stops copying. You delete the files (or the whole repository) on GitHub; the key is revoked on GitHub under Settings → Developer settings → Personal access tokens.</li>
+  <li>Everything: remove the extension. Files in Downloads and on GitHub stay until you delete them.</li>
+</ul>
+
+<h2>For all extensions</h2>
+<ul>
+  <li>Nothing is sold, and nothing is used for advertising, credit scoring or any purpose other than the extension's own function.</li>
+  <li>The developer does not receive your data and does not transfer it to third parties. The only exception is a feature you turn on yourself that sends data, on your behalf, to a service you choose: for example, Papka Tab History copying your saved sets to your private GitHub repository. In that case the service stores and processes the data under its own terms (for GitHub, the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>).</li>
+  <li>Papka's use of information complies with the Chrome Web Store User Data Policy, including the Limited Use requirements.</li>
+  <li>The developer has no access to your data.</li>
+  <li>To delete everything the extension keeps in the browser, remove the extension in <code>chrome://extensions</code>. Files in your Downloads folder are yours: delete them as any other file.</li>
+  <li>If this policy changes, the new version will be published on this page with a new date.</li>
+</ul>
+<h2>Papka HTML (navigator web app)</h2>
+<p>Papka HTML is a navigator for your files, a page on the Papka website at https://gamer-se.github.io/papka/html/. You can install it in your browser as an app. No account is needed.</p>
+<h3>What the Navigator reads</h3>
+<p>Only folders you connect yourself, by choosing them in the folder picker or dragging them into the Navigator window. Normally the Navigator only reads them and changes nothing. The one exception is sorting into folders, described below, which runs only when you press the button. From connected folders it reads:</p>
+<ul>
+  <li>file names, sizes and dates;</li>
+  <li>the text of documents (docx, pptx, xlsx, OpenDocument, epub, md, txt), to search them and show short descriptions;</li>
+  <li>images and videos, to make thumbnails;</li>
+  <li>chats saved by the Papka Chats extension (.md, .txt and .json files in the Papka folder) and the prompts file papka-prompts.json;</li>
+  <li>the bookmarks file "Papka/Bookmarks/papka-bookmarks.json", if Papka Bookmarks writes it (the "Copy for Papka and Papka HTML" setting): each bookmark's address, title and folder, date added, last visit time and link check result.</li>
+</ul>
+<h3>Sorting into folders (only when you press the button)</h3>
+<p>In the "Sort into folders" window the Navigator offers to move Papka files into standard folders: AI chats, NotebookLM, Reports, Prompts, Bookmarks, Tabs, Catalog.</p>
+<ul>
+  <li>First the window shows a "from → to" plan and touches nothing.</li>
+  <li>The browser asks for permission to change files only for folders you connected yourself, and only when you press "Sort N files" or choose a folder in this window. The rest of the time the Navigator only reads.</li>
+  <li>Files are moved only within connected folders: the Navigator copies a file, checks the copy's size and then deletes the original. Old folders left empty stay in place. Files dragged in from Downloads are only copied; the originals stay there.</li>
+  <li>Translated subfolder names are changed to English, for example "Источники" → Sources.</li>
+  <li>If an identical file is already at the new place, the duplicate goes to Backup/&lt;date&gt;/Duplicates. A different file with the same name gets " (2)" added to its name. Of two Papka service files papka-*.json, the older one goes to Backup/&lt;date&gt;/Replaced.</li>
+  <li>Before moving, the Navigator copies every file it will move to Papka/Backup/&lt;date and time&gt;/Copy/. This option is on by default and can be turned off. The copy stays until you delete it.</li>
+  <li>The move log is kept in Papka/Backup/&lt;date&gt;/moves.json. The "Undo" button puts files back where they were if they have not changed since the move and the old place is free.</li>
+  <li>The Navigator never starts moving files on its own; it only suggests it. Nothing is sent over the network while sorting.</li>
+</ul>
+<h3>Where data is stored</h3>
+<p>Only in your browser on this device:</p>
+<ul>
+  <li>in the IndexedDB database "papka-navigator": the list of connected folders and their permissions, the file list, chat summaries, prompts, bookmarks, thumbnails and descriptions;</li>
+  <li>in the site's private file system (Origin Private File System): a sample with made-up files, if you opened it;</li>
+  <li>in Cache Storage "papka-navigator-v1": the Navigator's own files, so it opens without an internet connection;</li>
+  <li>in localStorage: view settings such as language, theme, colour, density, text size, list view, layout, showing drafts, expanded branches and the "Whole folder is one project" switch.</li>
+</ul>
+<p>The developer does not receive or see this data.</p>
+<h3>Network requests</h3>
+<p>The Navigator loads only its own files, from the same address where it is open. Navigator pages contain no analytics, advertising, third-party fonts or scripts; this is enforced by the page's Content Security Policy. The "Open" button next to a chat is an ordinary link to the AI service's website, followed only when you click it. A bookmarked site also opens only when you click it, in a new tab; the Navigator does not send that site its own address (referrer) and does not let it control the Navigator tab. The Navigator never opens javascript: links or internal browser addresses (chrome://). The "Download a copy" button saves a file to your Downloads folder through the browser.</p>
+<h3>Hosting</h3>
+<p>The page is served by GitHub Pages (GitHub, Inc.). Like any host, GitHub receives your IP address and browser details when the page loads. According to GitHub's documentation, the IP address of a GitHub Pages visitor is logged and stored for security purposes. GitHub processes this information under its privacy statement: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement</a>. The Papka developer keeps no visit logs.</p>
+<h3>Connection with other Papka apps</h3>
+<p>At present the Navigator sends nothing to other apps and receives nothing from them directly. The Papka Chats and Papka Bookmarks extensions write files to the Papka folder on your disk, and the Navigator reads them like any other files in connected folders. The sorting log moves.json uses the same format as the Papka for macOS app. If other ways of connecting appear, such as opening files through Papka for macOS, we will describe them in this section before the version that adds them is released.</p>
+<h3>How to delete data</h3>
+<p>In the Navigator, "Settings → Data → Forget all folders" clears the IndexedDB database, and "Remove sample" deletes the sample. You can also clear the site's data in your browser settings. The Navigator runs at gamer-se.github.io together with the developer's other websites, so this clears the data of the Navigator and of those websites. Your files on disk, including the copies in the Backup folder, are not affected.</p>
+<h3>Browsers</h3>
+<p>Persistent folder access works in Chrome, Edge, Opera and other Chromium-based browsers. In Firefox and Safari a folder can be opened only temporarily: access lasts while the tab is open.</p>
+<h2>Community page (link sets)</h2>
+<p>The page at https://gamer-se.github.io/papka/community/ shows link sets: a selection by the Papka author and sets someone has sent you as a link. No account is needed.</p>
+<ul>
+  <li>The page loads only files from its own site. It has no analytics, cookies, advertising or third-party scripts.</li>
+  <li>A set sent as a link is stored in the link itself, after the # sign. Browsers do not send this part of the address to the server, so neither GitHub nor the Papka developer receives the set. Only the person who sent you the link knows what is in it.</li>
+  <li>When you pack a set into a link, the page removes local network addresses, personal account pages, documents with access keys and utm tags from it.</li>
+  <li>The colour theme is stored in this browser's localStorage (key papka-community-theme).</li>
+  <li>The page is served by GitHub Pages. As with other Papka pages, GitHub receives your IP address and browser details when the page loads.</li>
+  <li>A link in a set leads to another website. Once you follow it, that website's rules apply.</li>
+</ul>
+<h2>Papka website</h2>
+<p>The pages at https://gamer-se.github.io/papka/ that describe the Papka apps.</p>
+<ul>
+  <li>The site loads files from its own address only. It has no analytics, cookies, ads or third-party scripts.</li>
+  <li>The colour theme you choose (light, paper or night) is stored in this browser's localStorage (key papka-site-theme) and is not sent to any server. Until you choose one, the site follows your system's light or dark setting.</li>
+  <li>The site is served by GitHub Pages: GitHub receives the IP address and browser details when a page loads.</li>
+</ul>
+<h2>Contact</h2>
+<p>[support address]</p>
+</body>
+</html>
